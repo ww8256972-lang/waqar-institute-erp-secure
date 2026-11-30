@@ -618,7 +618,8 @@ service cloud.firestore {
         resource.data.get('studentUid', '') == request.auth.uid ||
         matchesAuthenticatedIdentity(resource.data.get('studentId', ''))
       ));
-      allow create, update, delete: if isAdmin();
+      allow create, update: if isAdmin() && isValidFeeInvoice(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     match /feeTransactions/{txnId} {
