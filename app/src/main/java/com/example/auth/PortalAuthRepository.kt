@@ -1,5 +1,7 @@
 package com.example.auth
 
+import com.example.security.SafeLog
+
 import android.content.Context
 import android.util.Log
 import com.example.data.firestore.InstituteRepository
@@ -93,7 +95,7 @@ class PortalAuthRepository(
                 docRef.get(Source.SERVER).await()
             }
         } catch (e: Exception) {
-            Log.d(TAG, "Server fetch fallback to cache for ${docRef.path}: ${e.localizedMessage}")
+            SafeLog.d(TAG, "Server fetch fallback to cache: ${SafeLog.sanitize(e.localizedMessage)}")
             null
         }
         if (serverSnap != null) {
@@ -114,7 +116,7 @@ class PortalAuthRepository(
                 query.get(Source.SERVER).await()
             }
         } catch (e: Exception) {
-            Log.d(TAG, "Query server fetch fallback to cache: ${e.localizedMessage}")
+            SafeLog.d(TAG, "Query server fetch fallback to cache: ${SafeLog.sanitize(e.localizedMessage)}")
             null
         }
         if (serverSnap != null) {
@@ -186,7 +188,7 @@ class PortalAuthRepository(
                     (e as? com.google.firebase.firestore.FirebaseFirestoreException)?.code ==
                         com.google.firebase.firestore.FirebaseFirestoreException.Code.PERMISSION_DENIED ||
                         e.localizedMessage?.contains("PERMISSION_DENIED", ignoreCase = true) == true
-                Log.d(TAG, "Server credential lookup fallback for $cleanKey: ${e.localizedMessage}")
+                SafeLog.d(TAG, "Server credential lookup fallback for user-ref: ${SafeLog.sanitize(e.localizedMessage)}")
                 if (isPermissionDenied) {
                     if (localCached != null) {
                         return@withContext CredentialLookupResult.Found(localCached)

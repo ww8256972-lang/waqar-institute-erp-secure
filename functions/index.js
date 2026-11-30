@@ -311,6 +311,20 @@ async function assertDeviceNotRevoked(db, req) {
  * Integrity App Check is unavailable. Verify the token when provided, log when absent or
  * unverified, and NEVER reject sideloaded APK clients with HTTP 401 solely for missing App Check.
  */
+
+function redactLogValue(value) {
+  if (value === undefined || value === null) return "";
+  let raw;
+  if (typeof value === "string") raw = value;
+  else if (value instanceof Error) raw = value.message || value.name || "error";
+  else { try { raw = JSON.stringify(value); } catch { raw = String(value); } }
+  return String(raw).slice(0, 500)
+    .replace(/\bBearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [REDACTED]")
+    .replace(/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]+/g, "[REDACTED]")
+    .replace(/\b(?:access_token|refresh_token|idToken|id_token|appCheck|appCheckToken|X-Firebase-AppCheck|api[_-]?key|apikey|token|secret|password|passwd|pwd|otp|authorization|privateKey)\b\s*[:=]\s*("[^"]*"|'[^']*'|[^,\s&]+)/gi, "$1=[REDACTED]")
+    .replace(/(password|passwd|pwd|otp|token|secret|apikey|api-key|authorization)\s*=\s*[^,\s&]+/gi, "$1=[REDACTED]");
+}
+
 async function verifyAppCheckBestEffort(req, functionName) {
   const appCheckToken = String(req.header("X-Firebase-AppCheck") || "").trim();
   if (!appCheckToken) {
@@ -321,7 +335,7 @@ async function verifyAppCheckBestEffort(req, functionName) {
     const verified = await admin.appCheck().verifyToken(appCheckToken);
     return { verified: true, appId: verified.appId || "verified_app" };
   } catch (err) {
-    console.warn(`[${functionName}] X-Firebase-AppCheck verification skipped on sideload client: ${err?.message || "unverified"}`);
+    console.warn(`[${functionName}] X-Firebase-AppCheck verification skipped on sideload client: ${redactLogValue(err?.message || "unverified")}`);
     return { verified: false, appId: "sideload_unverified" };
   }
 }
@@ -504,7 +518,7 @@ async function verifyDpopProof(req, db, uid) {
       return { ok: false, status: 401, error: "DPoP replay detected: jti already consumed." };
     }
   } catch (err) {
-    console.error("[verifyDpopProof] Fail-closed anti-replay transaction error:", err?.message || err);
+    console.error("[verifyDpopProof] Fail-closed anti-replay transaction error:", redactLogValue(err?.message || err));
     return { ok: false, status: 503, error: "DPoP anti-replay verifier temporarily unavailable." };
   }
 
@@ -1213,7 +1227,7 @@ exports.rotateAdminPortalCredentials = onRequest(
         linkedEntityId,
       });
     } catch (err) {
-      console.error(`[rotateAdminPortalCredentials] server error: ${err?.message || "unknown"}`);
+      console.error(`[rotateAdminPortalCredentials] server error: ${redactLogValue(err?.message || "unknown")}`);
       return res.status(500).json({ error: "Admin credential rotation failed on server." });
     }
   }
@@ -2346,7 +2360,7 @@ exports.issueStudentRegistrationNumber = onCall(
         const regNo = await allocateStudentRegistrationNumber(db);
         return { registrationNumber: regNo };
       } catch (err) {
-        const msg = String(err?.message || err);
+        const msg = String(redactLogValue(err?.message || err));
         if (msg.includes("COLLISION_RETRY") && attempt < maxRetries - 1) continue;
         if (msg.includes("REGISTRATION_NUMBER_SPACE_EXHAUSTED")) throw new HttpsError("resource-exhausted", "Registration number space exhausted.");
         throw new HttpsError("internal", "Failed to allocate registration number.");

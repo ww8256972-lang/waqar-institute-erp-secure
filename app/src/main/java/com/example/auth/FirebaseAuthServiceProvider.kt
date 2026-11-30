@@ -1,5 +1,7 @@
 package com.example.auth
 
+import com.example.security.SafeLog
+
 import android.content.Context
 import android.util.Log
 import com.example.data.firestore.InstituteRepository
@@ -361,7 +363,7 @@ class FirebaseAuthServiceProvider(
                 err.localizedMessage?.takeIf { it.isNotBlank() }
                     ?: "Authentication server verification failed."
             }
-            Log.d(TAG, "Custom token exchange unavailable (networkFailure=$isNetworkFailure): ${err.localizedMessage}")
+            SafeLog.d(TAG, "Custom token exchange unavailable (networkFailure=$isNetworkFailure): ${SafeLog.sanitize(err.localizedMessage)}")
             CustomTokenExchangeOutcome.Unavailable(
                 networkFailure = isNetworkFailure,
                 httpStatus = null,
@@ -629,7 +631,7 @@ class FirebaseAuthServiceProvider(
             if (isTrueNetworkTransportException(err) || InstituteRepository.isOfflineOrNetworkError(err)) {
                 return null
             }
-            Log.d(TAG, "Spark-Plan Firebase Auth skipped: ${err.localizedMessage}")
+            SafeLog.d(TAG, "Spark-Plan Firebase Auth skipped: ${SafeLog.sanitize(err.localizedMessage)}")
             return null
         }
     }
@@ -1937,7 +1939,7 @@ class FirebaseAuthServiceProvider(
                 )
             )
         }.onFailure { err ->
-            Log.d(TAG, "Audit log skipped: ${err.localizedMessage}")
+            SafeLog.d(TAG, "Audit log skipped: ${SafeLog.sanitize(err.localizedMessage)}")
         }
     }
 
