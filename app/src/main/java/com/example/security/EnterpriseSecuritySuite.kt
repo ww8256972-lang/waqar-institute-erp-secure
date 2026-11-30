@@ -308,8 +308,12 @@ object CertificatePinningClient {
             )
             val chuckerInterceptor = ChuckerInterceptor.Builder(context)
                 .collector(chuckerCollector)
-                .maxContentLength(250_000L)
-                .redactHeaders("Authorization", "X-Firebase-AppCheck", "X-WCI-DPoP", "Cookie")
+                .maxContentLength(0L) // no request/response bodies/PII in debug interceptor
+                .redactHeaders(
+                    "Authorization", "X-Firebase-AppCheck", "X-WCI-DPoP", "X-WCI-Device-Fp",
+                    "X-WCI-App-Cert-Sha256", "Cookie", "Set-Cookie", "X-API-Key", "X-Firebase-AppCheck",
+                    "X-WCI-Portal-Role", "X-WCI-Paper-Watermark"
+                )
                 .alwaysReadResponseBody(false)
                 .build()
             builder.addInterceptor(chuckerInterceptor)
