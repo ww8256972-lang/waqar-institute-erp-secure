@@ -823,51 +823,35 @@ class FirebaseAuthServiceProvider(
                 Arrays.fill(localChars, '\u0000')
             }
 
+            // Offline first-run: return Success right after LOCAL Keystore save; cloud sync is async/background.
             val isRobolectric = android.os.Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
-            if (!isRobolectric && auth.currentUser == null) {
-                val authEmail = toPortalAuthEmail(cleanUsername)
-                val derivedSecret = derivePortalAuthSecret(rawPassword)
-                withTimeoutOrNull(4_500L) {
-                    runCatching {
-                        auth.createUserWithEmailAndPassword(authEmail, derivedSecret).await()
-                    }.recoverCatching {
-                        auth.signInWithEmailAndPassword(authEmail, derivedSecret).await()
-                    }
-                }
-            }
-
-            val cred = provisionOrUpdateCloudCredential(
-                previousUsername = null,
-                newUsername = cleanUsername,
-                rawPassword = rawPassword,
-                role = PortalRole.ADMIN,
-                linkedEntityId = "ADMIN_ROOT",
-                displayName = "Waqar Khan (Admin)",
-                actorUidOverride = auth.currentUser?.uid ?: "admin_waqar_root"
-            )
+            val authEmail = toPortalAuthEmail(cleanUsername)
+            val derivedSecret = derivePortalAuthSecret(rawPassword)
+            val displayName = "Waqar Khan (Admin)"
+            val linkedEntityId = "ADMIN_ROOT"
             val resolvedUid = auth.currentUser?.uid ?: "cred_$cleanUsername"
             val deviceFp = SessionFingerprintManager.captureCurrentDeviceFingerprint(activityContext)
             val session = AuthenticatedPortalSession(
                 firebaseUser = auth.currentUser,
                 sessionUid = resolvedUid,
                 role = PortalRole.ADMIN,
-                username = cred.username,
-                displayName = cred.displayName,
-                linkedEntityId = cred.linkedEntityId,
+                username = cleanUsername,
+                displayName = displayName,
+                linkedEntityId = linkedEntityId,
                 deviceFingerprint = deviceFp
             )
             internal_compose_brahmastra.RoleCapabilityGate.bindVerifiedFirebaseJwtRole(PortalRole.ADMIN.key.uppercase())
             val safeNow = Timestamp(Date(System.currentTimeMillis() - 1000L))
             val profile = UserProfile(
                 uid = resolvedUid,
-                email = auth.currentUser?.email ?: toPortalAuthEmail(cred.username),
-                displayName = cred.displayName,
+                email = auth.currentUser?.email ?: authEmail,
+                displayName = displayName,
                 role = PortalRole.ADMIN.key,
-                username = cred.username,
+                username = cleanUsername,
                 phone = "",
                 mfaEnabled = false,
                 totpSecret = "",
-                linkedEntityId = cred.linkedEntityId,
+                linkedEntityId = linkedEntityId,
                 isStudent = false,
                 isTeacher = false,
                 isParent = false,
@@ -876,6 +860,25 @@ class FirebaseAuthServiceProvider(
                 createdAt = safeNow
             )
             CoroutineScope(Dispatchers.IO).launch {
+                if (!isRobolectric && auth.currentUser == null) {
+                    runCatching {
+                        withTimeoutOrNull(4_500L) {
+                            runCatching { auth.createUserWithEmailAndPassword(authEmail, derivedSecret).await() }
+                                .recoverCatching { auth.signInWithEmailAndPassword(authEmail, derivedSecret).await() }
+                        }
+                    }
+                }
+                runCatching {
+                    provisionOrUpdateCloudCredential(
+                        previousUsername = null,
+                        newUsername = cleanUsername,
+                        rawPassword = rawPassword,
+                        role = PortalRole.ADMIN,
+                        linkedEntityId = linkedEntityId,
+                        displayName = displayName,
+                        actorUidOverride = auth.currentUser?.uid ?: "admin_waqar_root"
+                    )
+                }
                 runCatching { repository.saveUserProfile(profile) }
                 runCatching { sealSessionInKeystore(activityContext, session) }
             }
@@ -993,14 +996,14 @@ class FirebaseAuthServiceProvider(
             val adminCtx = context ?: activityContext
             val preAdminChars = cleanPassword.toCharArray()
             val preAdminVerify = try {
-                // Cannot read keystore => cannot verify => NotConfigured; never open, never call network.
+                // Keystore read/throw => fail closed SecurityException, never NotConfigured/network.
                 runCatching {
                     AdminEncryptedCredentialStore.verifyAdminCredentialsInstant(
                         context = adminCtx,
                         rawUsername = cleanUsername,
                         passwordChars = preAdminChars
                     )
-                }.getOrElse { AdminEncryptedCredentialStore.AdminVerifyResult.NotConfigured }
+                }.getOrElse { throw SecurityException("Local admin credential store unavailable; cannot verify admin.", it) }
             } finally {
                 Arrays.fill(preAdminChars, '\u0000')
             }

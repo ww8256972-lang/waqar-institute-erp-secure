@@ -610,23 +610,42 @@ class InstituteViewModel(
             val pwdChars = password.toCharArray()
             com.example.security.MemoryScrubberLifecycleObserver.registerSensitiveChars(pwdChars)
             try {
-                val netAudit = com.waqar.institute.security.NetworkSecurityGuard.auditNetworkSecurity(activityContext)
-                if (!netAudit.isConnectionTrusted) {
-                    withContext(Dispatchers.Main.immediate) {
-                        _uiState.update { it.copy(isAuthenticating = false) }
-                        postMessage("Blocked login on untrusted proxy/MITM network: ${netAudit.reason}")
+                // Step 1: local admin verification + ordering BEFORE NetworkSecurityGuard and any network timeout.
+                // `signInToPortalWithCredentials` checks AdminEncryptedCredentialStore + local cached admin first;
+                // admin Verified/PasswordMismatch/NotConfigured paths do not need NetworkSecurityGuard or network.
+                if (role != PortalRole.ADMIN) {
+                    val netAudit = com.waqar.institute.security.NetworkSecurityGuard.auditNetworkSecurity(activityContext)
+                    if (!netAudit.isConnectionTrusted) {
+                        withContext(Dispatchers.Main.immediate) {
+                            _uiState.update { it.copy(isAuthenticating = false, pendingAdminSetupUsername = null) }
+                            postMessage("Blocked login on untrusted proxy/MITM network: ${netAudit.reason}")
+                        }
+                        return@launch
                     }
-                    return@launch
                 }
 
-                val result = withTimeoutOrNull(10_000L) {
-                    authServiceProvider.signInToPortalWithCredentials(
-                        activityContext = activityContext,
-                        role = role,
-                        username = username,
-                        passwordChars = pwdChars
-                    )
-                } ?: AuthPortalResult.Failure("Unable to reach server. Please check your internet connection and try again.")
+                val result = if (role == PortalRole.ADMIN) {
+                    // No 10s network timeout for admin; local keystore path returns immediately if Verified.
+                    try {
+                        authServiceProvider.signInToPortalWithCredentials(
+                            activityContext = activityContext,
+                            role = role,
+                            username = username,
+                            passwordChars = pwdChars
+                        )
+                    } catch (err: Exception) {
+                        AuthPortalResult.Failure(err.localizedMessage ?: "Local admin credential store unavailable.")
+                    }
+                } else {
+                    withTimeoutOrNull(10_000L) {
+                        authServiceProvider.signInToPortalWithCredentials(
+                            activityContext = activityContext,
+                            role = role,
+                            username = username,
+                            passwordChars = pwdChars
+                        )
+                    } ?: AuthPortalResult.Failure("Unable to reach server. Please check your internet connection and try again.")
+                }
 
                 withContext(Dispatchers.Main.immediate) {
                     _uiState.update { it.copy(isAuthenticating = false) }
@@ -696,6 +715,8 @@ class InstituteViewModel(
                         }
                         is AuthPortalResult.Failure -> {
                             failedAuthAttempts += 1
+                            // PasswordMismatch / any failure clears First-Run prompt; never re-show create.
+                            _uiState.update { it.copy(pendingAdminSetupUsername = null) }
                             val lockoutMs = computeAuthLockoutDurationMs(failedAuthAttempts)
                             if (lockoutMs > 0L) {
                                 authLockoutUntilEpochMs = System.currentTimeMillis() + lockoutMs
@@ -772,7 +793,10 @@ class InstituteViewModel(
                             postMessage("Admin account '${result.profile.username}' created and signed in.")
                         }
                         is AuthPortalResult.AdminSetupRequired -> Unit
-                        is AuthPortalResult.Failure -> postMessage(result.message)
+                        is AuthPortalResult.Failure -> {
+                            _uiState.update { it.copy(pendingAdminSetupUsername = null) }
+                            postMessage(result.message)
+                        }
                     }
                 }
             } finally {

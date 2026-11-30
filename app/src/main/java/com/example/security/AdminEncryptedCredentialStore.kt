@@ -145,6 +145,20 @@ object AdminEncryptedCredentialStore {
         rawUsername: String,
         passwordChars: CharArray
     ): AdminVerifyResult {
+        try {
+            return verifyAdminCredentialsInstantInternal(context, rawUsername, passwordChars)
+        } catch (sec: SecurityException) {
+            throw sec
+        } catch (t: Throwable) {
+            throw SecurityException("Local admin credential store unavailable; cannot verify admin.", t)
+        }
+    }
+
+    private fun verifyAdminCredentialsInstantInternal(
+        context: Context,
+        rawUsername: String,
+        passwordChars: CharArray
+    ): AdminVerifyResult {
         ensureInitialized(context)
         val prefs = openVaultPrefs(context)
         val storedUsername = prefs.getString(KEY_ADMIN_USERNAME, null)?.takeIf { it.isNotBlank() }
