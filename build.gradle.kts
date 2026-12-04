@@ -6,4 +6,8 @@ plugins {
   alias(libs.plugins.secrets) apply false
   alias(libs.plugins.google.services) apply false
   alias(libs.plugins.lsparanoid) apply false
+  alias(libs.plugins.kotlin.multiplatform) apply false
+  alias(libs.plugins.org.jetbrains.compose) apply false
+  id("com.android.library") version libs.versions.agp apply false
+  id("com.android.kotlin.multiplatform.library") version libs.versions.agp apply false
 }

@@ -292,6 +292,7 @@ dependencies {
   implementation(libs.androidx.security.crypto)
   implementation(libs.kotlinx.serialization.json)
   implementation(project(":security"))
+  implementation(project(":shared"))
 
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)

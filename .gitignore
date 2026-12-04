@@ -38,3 +38,22 @@ debug.keystore
 node_modules/
 **/node_modules/
 /third_party/
+
+# Kotlin Multiplatform shared
+shared/build
+**/.konan
+# Compose Multiplatform
+**/*.xcframework
+# iosApp / Xcode
+iosApp/build
+iosApp/DerivedData
+iosApp/Pods
+iosApp/*.xcworkspace
+**/xcuserdata
+*.xcuserstate
+iosApp/iosApp/GoogleService-Info.plist
+# iOS artifacts
+Payload
+*.ipa
+# generated KMP outputs
+.kotlin

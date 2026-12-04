@@ -1,0 +1,14 @@
+// App configuration. Secrets are NOT committed. Provide via CI env / local uncommitted xcconfig.
+PRODUCT_BUNDLE_IDENTIFIER = com.aistudio.waqarinstitute.wciapp
+PRODUCT_NAME = WaqarInstitute
+DEVELOPMENT_TEAM = $(APPLE_TEAM_ID)
+CODE_SIGN_IDENTITY =
+CODE_SIGNING_ALLOWED = NO
+IPHONEOS_DEPLOYMENT_TARGET = 16.0
+SWIFT_VERSION = 5.9
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+// Kotlin Multiplatform shared framework search path (set by Gradle embedAndSignAppleFrameworkForXcode):
+FRAMEWORK_SEARCH_PATHS = $(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+// Firebase iOS SDK plist (NOT required to build; added later, not committed secrets):
+// GoogleService-Info.plist -> iosApp/GoogleService-Info.plist

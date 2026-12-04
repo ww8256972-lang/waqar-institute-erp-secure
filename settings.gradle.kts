@@ -30,3 +30,4 @@ rootProject.name = "Waqar Institute"
 
 include(":app")
 include(":security")
+include(":shared")

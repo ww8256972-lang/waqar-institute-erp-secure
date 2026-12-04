@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PLACEHOLDER. Real Firebase iOS config is NOT committed and NOT required to build.
+     Copy a real GoogleService-Info.plist to iosApp/iosApp/GoogleService-Info.plist (uncommitted/secret) for Firebase iOS. -->
+<plist version="1.0"><dict></dict></plist>

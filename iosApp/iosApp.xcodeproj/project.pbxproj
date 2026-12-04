@@ -1,0 +1,160 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000001A1 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000002A1 /* iOSApp.swift */; };
+		0000000000000000000001A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000002A2 /* Assets.xcassets */; };
+		0000000000000000000001A3 /* Info.plist */ = {isa = PBXBuildFile; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000000000B1 /* iosApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000000002A1 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
+		0000000000000000000002A2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000000002A3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0000000000000000000002A4 /* iosApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iosApp.entitlements; sourceTree = "<group>"; };
+		0000000000000000000002A5 /* Configuration.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ../Configuration.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0000000000000000000000C0 = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000C1 /* iosApp */,
+				0000000000000000000000C2 /* Products */,
+				0000000000000000000002A5 /* Configuration.xcconfig */,
+			);
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C1 /* iosApp */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000002A1 /* iOSApp.swift */,
+				0000000000000000000002A2 /* Assets.xcassets */,
+				0000000000000000000002A3 /* Info.plist */,
+				0000000000000000000002A4 /* iosApp.entitlements */,
+			);
+			path = iosApp;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C2 /* Products */ = {
+			isa = PBXGroup;
+			children = ( 0000000000000000000000B1 /* iosApp.app */ );
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0000000000000000000000D1 /* iosApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000E1 /* Build configuration list for PBXNativeTarget "iosApp" */;
+			buildPhases = (
+				0000000000000000000000F0 /* Kotlin embedAndSignAppleFrameworkForXcode */,
+				0000000000000000000000F1 /* Sources */,
+				0000000000000000000000F2 /* Frameworks */,
+				0000000000000000000000F3 /* Resources */,
+			);
+			buildRules = ( );
+			dependencies = ( );
+			name = iosApp;
+			productName = iosApp;
+			productReference = 0000000000000000000000B1 /* iosApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000100 /* Project object */ = {
+			isa = PBXProject;
+			attributes = { BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; };
+			buildConfigurationList = 000000000000000000000101 /* Build configuration list for PBXProject "iosApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = ( en, Base );
+			mainGroup = 0000000000000000000000C0;
+			productRefGroup = 0000000000000000000000C2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = ( 0000000000000000000000D1 /* iosApp */ );
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0000000000000000000000F0 /* Kotlin embedAndSignAppleFrameworkForXcode */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ( );
+			inputFileListPaths = ( );
+			inputPaths = ( );
+			name = "Kotlin embedAndSignAppleFrameworkForXcode";
+			outputFileListPaths = ( );
+			outputPaths = ( );
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"$SRCROOT/..\"\nif [ -x \"./gradlew\" ]; then\n  ./gradlew :shared:embedAndSignAppleFrameworkForXcode\nelse\n  gradle :shared:embedAndSignAppleFrameworkForXcode\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0000000000000000000000F1 /* Sources */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( 0000000000000000000001A1 /* iOSApp.swift in Sources */ ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0000000000000000000000F2 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0000000000000000000000F3 /* Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( 0000000000000000000001A2 /* Assets.xcassets in Resources */ ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000110 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0000000000000000000002A5 /* Configuration.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
+				INFOPLIST_FILE = iosApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks" );
+				PRODUCT_BUNDLE_IDENTIFIER = com.aistudio.waqarinstitute.wciapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		000000000000000000000111 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0000000000000000000002A5 /* Configuration.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
+				INFOPLIST_FILE = iosApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks" );
+				PRODUCT_BUNDLE_IDENTIFIER = com.aistudio.waqarinstitute.wciapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		000000000000000000000120 /* Debug */ = { isa = XCBuildConfiguration; buildSettings = { }; name = Debug; };
+		000000000000000000000121 /* Release */ = { isa = XCBuildConfiguration; buildSettings = { }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0000000000000000000000E1 /* Build configuration list for PBXNativeTarget "iosApp" */ = { isa = XCConfigurationList; buildConfigurations = ( 000000000000000000000110 /* Debug */, 000000000000000000000111 /* Release */ ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000101 /* Build configuration list for PBXProject "iosApp" */ = { isa = XCConfigurationList; buildConfigurations = ( 000000000000000000000120 /* Debug */, 000000000000000000000121 /* Release */ ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000100 /* Project object */;
+}
