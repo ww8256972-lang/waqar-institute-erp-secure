@@ -29,6 +29,13 @@ kotlin {
       isStatic = true
       // binary option for safe memory model handled by Kotlin 2.2 defaults
     }
+    // Kotlin/Native cinterop -> native Firebase iOS SDK (NOT web/JS). NOT TESTED; verify on macos-latest.
+    // Framework search paths are provided by Xcode SPM + `FRAMEWORK_SEARCH_PATHS` / kotlin cinterop compilerOpts.
+    target.compilations.getByName("main").cinterops {
+      create("FirebaseCore") { defFile = project.file("src/nativeInterop/cinterop/FirebaseCore.def") }
+      create("FirebaseAuth") { defFile = project.file("src/nativeInterop/cinterop/FirebaseAuth.def") }
+      create("FirebaseFirestore") { defFile = project.file("src/nativeInterop/cinterop/FirebaseFirestore.def") }
+    }
   }
 
   sourceSets {

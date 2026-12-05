@@ -1,0 +1,3 @@
+language=Objective-C
+package=platform.FirebaseFirestore
+headers=FirebaseFirestore/FirebaseFirestore.h

@@ -7,9 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0000000000000000000001B1 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0000000000000000000003A1 /* FirebaseCore */; };
+		0000000000000000000001B2 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 0000000000000000000003A2 /* FirebaseAuth */; };
+		0000000000000000000001B3 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 0000000000000000000003A3 /* FirebaseFirestore */; };
 		0000000000000000000001A1 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000002A1 /* iOSApp.swift */; };
 		0000000000000000000001A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000002A2 /* Assets.xcassets */; };
-		0000000000000000000001A3 /* Info.plist */ = {isa = PBXBuildFile; };
+		0000000000000000000001A4 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000002A6 /* GoogleService-Info.plist */; };
+
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -18,6 +22,7 @@
 		0000000000000000000002A2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0000000000000000000002A3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		0000000000000000000002A4 /* iosApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iosApp.entitlements; sourceTree = "<group>"; };
+		0000000000000000000002A6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = GoogleService-Info.plist; sourceTree = "<group>"; };
 		0000000000000000000002A5 /* Configuration.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ../Configuration.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -38,6 +43,7 @@
 				0000000000000000000002A2 /* Assets.xcassets */,
 				0000000000000000000002A3 /* Info.plist */,
 				0000000000000000000002A4 /* iosApp.entitlements */,
+				0000000000000000000002A6 /* GoogleService-Info.plist */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -62,6 +68,11 @@
 			);
 			buildRules = ( );
 			dependencies = ( );
+			packageProductDependencies = (
+				0000000000000000000003A1 /* FirebaseCore */,
+				0000000000000000000003A2 /* FirebaseAuth */,
+				0000000000000000000003A3 /* FirebaseFirestore */,
+			);
 			name = iosApp;
 			productName = iosApp;
 			productReference = 0000000000000000000000B1 /* iosApp.app */;
@@ -78,6 +89,9 @@
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = ( en, Base );
+			packageReferences = (
+				0000000000000000000003B0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			mainGroup = 0000000000000000000000C0;
 			productRefGroup = 0000000000000000000000C2 /* Products */;
 			projectDirPath = "";
@@ -107,11 +121,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		0000000000000000000000F2 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000000000F2 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( 0000000000000000000001B1 /* FirebaseCore in Frameworks */, 0000000000000000000001B2 /* FirebaseAuth in Frameworks */, 0000000000000000000001B3 /* FirebaseFirestore in Frameworks */ ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXResourcesBuildPhase section */
-		0000000000000000000000F3 /* Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( 0000000000000000000001A2 /* Assets.xcassets in Resources */ ); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000000000F3 /* Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( 0000000000000000000001A2 /* Assets.xcassets in Resources */, 0000000000000000000001A4 /* GoogleService-Info.plist in Resources */ ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
@@ -155,6 +169,20 @@
 		0000000000000000000000E1 /* Build configuration list for PBXNativeTarget "iosApp" */ = { isa = XCConfigurationList; buildConfigurations = ( 000000000000000000000110 /* Debug */, 000000000000000000000111 /* Release */ ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		000000000000000000000101 /* Build configuration list for PBXProject "iosApp" */ = { isa = XCConfigurationList; buildConfigurations = ( 000000000000000000000120 /* Debug */, 000000000000000000000121 /* Release */ ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0000000000000000000003B0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = { kind = upToNextMajorVersion; minimumVersion = 11.0.0; };
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0000000000000000000003A1 /* FirebaseCore */ = { isa = XCSwiftPackageProductDependency; package = 0000000000000000000003B0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */; productName = FirebaseCore; };
+		0000000000000000000003A2 /* FirebaseAuth */ = { isa = XCSwiftPackageProductDependency; package = 0000000000000000000003B0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */; productName = FirebaseAuth; };
+		0000000000000000000003A3 /* FirebaseFirestore */ = { isa = XCSwiftPackageProductDependency; package = 0000000000000000000003B0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */; productName = FirebaseFirestore; };
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 000000000000000000000100 /* Project object */;
 }
