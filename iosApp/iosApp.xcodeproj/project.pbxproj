@@ -131,7 +131,6 @@
 /* Begin XCBuildConfiguration section */
 		000000000000000000000110 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0000000000000000000002A5 /* Configuration.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -142,12 +141,12 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_VERSION = 5.9;
 			};
 			name = Debug;
 		};
 		000000000000000000000111 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0000000000000000000002A5 /* Configuration.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -158,6 +157,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_VERSION = 5.9;
 			};
 			name = Release;
 		};
