@@ -6,6 +6,7 @@ import java.time.Duration
 
 plugins {
   alias(libs.plugins.android.application)
+  id("org.jetbrains.kotlin.android")
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.kotlin.serialization)
   alias(libs.plugins.google.devtools.ksp)
@@ -319,3 +320,5 @@ tasks.withType<Test>().configureEach {
   timeout.set(Duration.ofMinutes(2))
   testLogging { events("passed", "failed", "skipped") }
 }
+
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11) } }
