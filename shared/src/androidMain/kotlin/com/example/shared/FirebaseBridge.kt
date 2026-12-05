@@ -37,6 +37,12 @@ actual object FirebaseBridge {
 
     private fun jsonToMap(json: String): Map<String, Any?> = runCatching {
         val obj = org.json.JSONObject(json)
-        java.util.Collections.list(obj.keys()).associateWith { k -> obj.opt(k) }.toMutableMap()
+        val keys = obj.keys() // android org.json: keys() returns java.util.Iterator<String>, NOT Enumeration
+        val result = mutableMapOf<String, Any?>()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            result[k] = obj.opt(k)
+        }
+        result
     }.getOrDefault(mutableMapOf())
 }
