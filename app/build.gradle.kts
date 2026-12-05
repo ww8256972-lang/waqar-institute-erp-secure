@@ -6,7 +6,7 @@ import java.time.Duration
 
 plugins {
   alias(libs.plugins.android.application)
-  id("org.jetbrains.kotlin.android") version libs.versions.kotlin
+  id("org.jetbrains.kotlin.android")
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.kotlin.serialization)
   alias(libs.plugins.google.devtools.ksp)
