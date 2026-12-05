@@ -322,3 +322,8 @@ tasks.withType<Test>().configureEach {
 }
 
 
+
+// Match compileOptions Java 11 with Kotlin JVM target (AGP9 builtInKotlin=false + kotlin.android)
+kotlin {
+  compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11) }
+}
