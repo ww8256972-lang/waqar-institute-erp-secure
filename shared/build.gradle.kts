@@ -9,7 +9,7 @@ plugins {
   alias(libs.plugins.org.jetbrains.compose)
   alias(libs.plugins.kotlin.compose) // Compose compiler plugin (org.jetbrains.kotlin.plugin.compose)
   alias(libs.plugins.kotlin.serialization)
-  id("com.android.library")
+  id("com.android.kotlin.multiplatform.library")
 }
 
 kotlin {
