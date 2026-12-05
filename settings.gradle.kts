@@ -26,7 +26,7 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Waqar Institute"
+rootProject.name = "WaqarInstitute"
 
 include(":app")
 include(":security")
